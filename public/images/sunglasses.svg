@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+  <title id="title">Sunglasses</title>
+  <desc id="desc">Stylish sunglasses product artwork.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="600" fill="url(#bg)"/>
+  <g transform="translate(88 170)">
+    <rect x="0" y="0" width="285" height="145" rx="38" fill="#111827"/>
+    <rect x="330" y="0" width="285" height="145" rx="38" fill="#111827"/>
+    <rect x="160" y="42" width="235" height="65" rx="18" fill="#1f2937" opacity="0.7"/>
+    <path d="M45 75h210" stroke="#93c5fd" stroke-width="8" stroke-linecap="round"/>
+    <path d="M345 75h210" stroke="#93c5fd" stroke-width="8" stroke-linecap="round"/>
+    <path d="M280 22l52 22-52 25-52-25 52-22Z" fill="#e2e8f0" opacity="0.7"/>
+  </g>
+  <rect x="385" y="250" width="130" height="18" rx="9" fill="#0f172a"/>
+  <text x="450" y="510" text-anchor="middle" font-size="38" font-family="Arial, Helvetica, sans-serif" fill="#1f2937">Sunglasses</text>
+</svg>
