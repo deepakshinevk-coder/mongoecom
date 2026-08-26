@@ -1,7 +1,34 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
+
+const buildProductImageUrl = (title) => {
+  const productName = (title || "Product").trim() || "Product";
+  const safeName = productName
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/\"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+      <defs>
+        <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0%" stop-color="#4F46E5"/>
+          <stop offset="100%" stop-color="#0F172A"/>
+        </linearGradient>
+      </defs>
+      <rect width="900" height="600" fill="url(#g)"/>
+      <rect x="60" y="70" width="780" height="460" rx="28" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.2)"/>
+      <circle cx="450" cy="250" r="120" fill="rgba(255,255,255,0.12)"/>
+      <text x="450" y="310" text-anchor="middle" fill="#FFFFFF" font-size="38" font-family="Arial, sans-serif" font-weight="700">${safeName}</text>
+      <text x="450" y="365" text-anchor="middle" fill="#E2E8F0" font-size="20" font-family="Arial, sans-serif">Product Image</text>
+    </svg>
+  `;
+
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+};
 
 export default function Home() {
   const [products, setProducts] = useState([]);
@@ -24,11 +51,14 @@ export default function Home() {
   }, []);
 
   const handleSearch = () => {
-    if (!query.trim()) {
-      setProducts(allProducts);
-      return;
-      console.log(data);
-    }
+   const response = fetch("/api/ai-search", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ query }),
+      setProducts,
+    });
 
     const filtered = allProducts.filter((product) =>
       product.title?.toLowerCase().includes(query.toLowerCase())
@@ -100,21 +130,13 @@ export default function Home() {
                 className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-transform duration-200 hover:-translate-y-1 hover:shadow-md"
               >
                 <div className="bg-gray-100 p-4">
-                  <Image
-                    src={
-                      typeof product.image === "string" && product.image.trim().length > 0
-                        ? product.image
-                        : "/images/product-placeholder.svg"
-                    }
+                  <img
+                    src={product.image || buildProductImageUrl(product.title)}
                     alt={product.title}
-                    width={800}
-                    height={600}
-                    loading="eager"
                     className="h-52 w-full rounded-xl object-cover"
                     onError={(event) => {
-                      event.currentTarget.src = "/images/product-placeholder.svg";
+                      event.currentTarget.src = buildProductImageUrl(product.title);
                     }}
-                    unoptimized
                   />
                 </div>
 

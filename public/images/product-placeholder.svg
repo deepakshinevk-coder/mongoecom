@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
-  <title id="title">Product placeholder</title>
-  <desc id="desc">A neutral placeholder image for products without a specific asset.</desc>
-  <rect width="900" height="600" fill="#f3f4f6"/>
-  <rect x="120" y="120" width="660" height="360" rx="28" fill="#e5e7eb"/>
-  <path d="M374 260c0-35 29-64 64-64s64 29 64 64-29 64-64 64-64-29-64-64zm-18 162l116-116 89 89 70-70 116 116H356zm111-188c0-26 21-47 47-47s47 21 47 47-21 47-47 47-47-21-47-47z" fill="#9ca3af"/>
-  <text x="450" y="505" text-anchor="middle" font-size="38" font-family="Arial, Helvetica, sans-serif" fill="#374151">Product</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" fill="none">
+  <rect width="900" height="600" fill="#F3F4F6"/>
+  <rect x="80" y="70" width="740" height="460" rx="28" fill="#E5E7EB"/>
+  <circle cx="450" cy="240" r="120" fill="#D1D5DB"/>
+  <path d="M335 400C355 340 395 300 450 300C505 300 545 340 565 400H335Z" fill="#D1D5DB"/>
+  <rect x="260" y="420" width="380" height="36" rx="18" fill="#CBD5E1"/>
 </svg>
